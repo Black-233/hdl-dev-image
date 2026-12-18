@@ -2,17 +2,14 @@
 # author: melon
 
 # image base
-FROM ubuntu:24.04
-
-ARG DEBIAN_FRONTEND=noninteractive
+FROM debian:trixie-slim
 
 # necessary and useful tools
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+    make \
     iverilog yosys \
-    python3 python3-pip python3-venv libpython3-dev \
-    make ripgrep fd-find && \
-    ln -sf "$(which fdfind)" /usr/local/bin/fd && \
+    python3 python3-venv && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN python3 -m venv /opt/venv && \
